@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>donlok — bio</title>
+    <!-- Open Graph для аккуратного превью ссылки в био Telegram -->
+    <meta property="og:title" content="donlok — bio">
+    <meta property="og:description" content="15 y.o. ◆ 24 aug — game developer, programmer">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0d0d0d">
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключение шрифтов JetBrains Mono и Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        bgMain: '#0d0d0d',
+                        cardBg: '#161616',
+                        cardInner: '#1a1a1a',
+                        divider: '#262626',
+                        tagBorder: '#333333',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #0d0d0d;
+            color: #ffffff;
+            font-family: 'JetBrains Mono', monospace;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: radial-gradient(circle at 50% 0%, #1c1c1c 0%, #0d0d0d 75%);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-card {
+            animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Фиксированный монохромный аватар без перетаскивания и кликов */
+        .avatar-img {
+            filter: grayscale(100%) contrast(1.08) brightness(1.03);
+            transition: filter 0.35s ease, transform 0.35s ease;
+            user-select: none;
+            -webkit-user-drag: none;
+            pointer-events: none;
+        }
+
+        .avatar-wrapper:hover .avatar-img {
+            filter: grayscale(35%) contrast(1.05) brightness(1.05);
+            transform: scale(1.04);
+        }
+
+        .bio-tag {
+            transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .bio-tag:hover {
+            transform: translateY(-1.5px);
+        }
+
+        .bio-tag:active {
+            transform: translateY(0px) scale(0.97);
+        }
+
+        .action-btn {
+            transition: all 0.22s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .action-btn:active {
+            transform: translateY(0px) scale(0.99);
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6">
+
+    <!-- Toast-уведомление при копировании -->
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+        <div class="bg-[#ffffff] text-[#0d0d0d] px-4 py-2 rounded-full text-xs font-bold tracking-wider shadow-[0_10px_25px_rgba(0,0,0,0.8)] flex items-center gap-2 border border-neutral-300">
+            <svg class="w-3.5 h-3.5 text-black" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span id="toast-text">Скопировано: @donlok</span>
+        </div>
+    </div>
+
+    <!-- Внешняя белая рамка 1.5px -->
+    <main class="relative w-full max-w-[440px] border-[1.5px] border-white p-2.5 sm:p-3.5 mt-4 mb-4 animate-card bg-[#0d0d0d]/80 backdrop-blur-sm shadow-[0_0_50px_rgba(0,0,0,0.9)]">
+
+        <!-- Верхний бейдж donlok.bio -->
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2 z-10">
+            <button
+                type="button"
+                onclick="copyText('donlok.bio')"
+                title="Нажмите, чтобы скопировать"
+                class="bg-[#8c8c8c]/90 hover:bg-[#a6a6a6] text-[#0d0d0d] font-semibold text-xs sm:text-[13px] px-4 py-1 rounded-full tracking-tight shadow-md transition-colors cursor-pointer backdrop-blur-md">
+                donlok.bio
+            </button>
+        </div>
+
+        <!-- Внутренняя карточка #161616 -->
+        <div class="bg-[#161616] w-full pt-8 pb-6 px-5 sm:px-7 flex flex-col items-center">
+
+            <!-- Фиксированный квадратный аватар 110x110px без загрузки и смены -->
+            <div class="avatar-wrapper w-[110px] h-[110px] rounded-[12px] overflow-hidden border border-[#2e2e2e] bg-[#222222] shadow-lg mb-5 relative select-none">
+                <img
+                    src="avatar.jpg"
+                    alt="donlok avatar"
+                    draggable="false"
+                    onerror="this.onerror=null; this.src='https://placehold.co/220x220/222222/e5e5e5?text=DONLOK';"
+                    class="w-full h-full object-cover avatar-img block"
+                />
+            </div>
+
+            <!-- Заголовок DONLOK -->
+            <h1 class="font-display text-[28px] sm:text-[32px] font-bold tracking-[0.22em] text-white uppercase leading-none mb-2.5 pl-[0.22em] text-center">
+                DONLOK
+            </h1>
+
+            <!-- Подзаголовок -->
+            <div class="flex items-center justify-center gap-2.5 text-[11px] sm:text-xs text-[#8a8a8a] tracking-[0.12em] mb-7 select-none">
+                <span>15 y.o.</span>
+                <span class="text-white text-[9px]">◆</span>
+                <span>24 aug</span>
+            </div>
+
+            <!-- Основные секции -->
+            <div class="w-full border-t border-[#262626]">
+
+                <!-- ABOUT -->
+                <div class="py-3.5 border-b border-[#262626] flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4">
+                    <div class="w-24 shrink-0 text-[10px] sm:text-[11px] font-semibold tracking-[0.12em] text-[#737373] uppercase">
+                        ABOUT
+                    </div>
+                    <div class="flex flex-wrap gap-2 flex-1">
+                        <span class="px-2.5 py-1 rounded-[4px] bg-[#1b1b1b] text-[#d4d4d4] border border-[#333333] hover:border-white/60 hover:text-white text-[11px] sm:text-xs font-medium tracking-tight select-none bio-tag">
+                            pc game checks
+                        </span>
+                        <span class="px-2.5 py-1 rounded-[4px] bg-[#1b1b1b] text-[#d4d4d4] border border-[#333333] hover:border-white/60 hover:text-white text-[11px] sm:text-xs font-medium tracking-tight select-none bio-tag">
+                            game developer
+                        </span>
+                        <span class="px-2.5 py-1 rounded-[4px] bg-[#1b1b1b] text-[#d4d4d4] border border-[#333333] hover:border-white/60 hover:text-white text-[11px] sm:text-xs font-medium tracking-tight select-none bio-tag">
+                            programmer
+                        </span>
+                        <span class="px-2.5 py-1 rounded-[4px] bg-[#1b1b1b] text-[#d4d4d4] border border-[#333333] hover:border-white/60 hover:text-white text-[11px] sm:text-xs font-medium tracking-tight select-none bio-tag">
+                            python
+                        </span>
+                    </div>
+                </div>
+
+                <!-- SERVICES -->
+                <div class="py-3.5 border-b border-[#262626] flex flex-col sm:flex-row sm:items-start gap-2.5 sm:gap-4">
+                    <div class="w-24 shrink-0 text-[10px] sm:text-[11px] font-semibold tracking-[0.12em] text-[#737373] uppercase sm:pt-1">
+                        SERVICES
+                    </div>
+                    <div class="flex flex-col gap-2 flex-1">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-[4px] bg-[#1b1b1b] text-[#d4d4d4] border border-[#333333] hover:border-white/60 hover:text-white text-[11px] sm:text-xs font-medium tracking-tight select-none bio-tag">
+                                website creation
+                            </span>
+                            <span class="px-2.5 py-1 rounded-[4px] bg-[#1b1b1b] text-[#d4d4d4] border border-[#333333] hover:border-white/60 hover:text-white text-[11px] sm:text-xs font-medium tracking-tight select-none bio-tag">
+                                telegram channel setup
+                            </span>
+                            <span class="px-2.5 py-1 rounded-[4px] bg-[#1b1b1b] text-[#d4d4d4] border border-[#333333] hover:border-white/60 hover:text-white text-[11px] sm:text-xs font-medium tracking-tight select-none bio-tag">
+                                telegram numbers
+                            </span>
+                            <span class="px-2.5 py-1 rounded-[4px] bg-[#1b1b1b] text-[#d4d4d4] border border-[#333333] hover:border-white/60 hover:text-white text-[11px] sm:text-xs font-medium tracking-tight select-none bio-tag">
+                                usernames for sale
+                            </span>
+                            <span class="px-2.5 py-1 rounded-[4px] bg-[#1b1b1b] text-[#d4d4d4] border border-[#333333] hover:border-white/60 hover:text-white text-[11px] sm:text-xs font-medium tracking-tight select-none bio-tag">
+                                pc game checks
+                            </span>
+                        </div>
+                        <div class="inline-flex items-center self-start rounded-[4px] bg-[#1b1b1b] text-[#d4d4d4] border border-[#333333] hover:border-white/60 px-2.5 py-1 text-[11px] sm:text-xs font-medium tracking-tight text-[#b8b8b8] bio-tag">
+                            <span>usernames <span class="text-white font-semibold">@dovlok</span> &amp; <span class="text-white font-semibold">@dowlok</span> are for sale</span>
+                        </div>
+                        <div class="inline-flex items-center self-start rounded-[4px] bg-[#1b1b1b] text-[#d4d4d4] border border-[#333333] hover:border-white/60 hover:text-white overflow-hidden bio-tag">
+                            <a href="https://t.me/dovlok" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 text-[11px] sm:text-xs font-medium tracking-tight text-[#b8b8b8] hover:text-white transition-colors">
+                                for purchase / orders: dm <span class="text-white font-semibold">@dovlok</span> (manager)
+                            </a>
+                            <button type="button" onclick="copyText('@dovlok')" title="Copy @dovlok" class="px-1.5 py-1 border-l border-[#333333] hover:bg-[#2a2a2a] text-[#888888] hover:text-white transition-colors flex items-center justify-center cursor-pointer">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TIKTOK -->
+                <div class="py-3.5 border-b border-[#262626] flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4">
+                    <div class="w-24 shrink-0 text-[10px] sm:text-[11px] font-semibold tracking-[0.12em] text-[#737373] uppercase">
+                        TIKTOK
+                    </div>
+                    <div class="flex flex-wrap gap-2 flex-1">
+                        <div class="inline-flex items-center rounded-[4px] bg-[#1b1b1b] text-[#d4d4d4] border border-[#333333] hover:border-white/60 hover:text-white overflow-hidden bio-tag">
+                            <a href="https://www.tiktok.com/@donlok_dovlok" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 text-[11px] sm:text-xs font-medium tracking-tight hover:text-white transition-colors">
+                                @donlok_dovlok
+                            </a>
+                            <button type="button" onclick="copyText('@donlok_dovlok')" title="Copy @donlok_dovlok" class="px-1.5 py-1 border-l border-[#333333] hover:bg-[#2a2a2a] text-[#888888] hover:text-white transition-colors flex items-center justify-center cursor-pointer">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </button>
+                        </div>
+
+                        <div class="inline-flex items-center rounded-[4px] bg-[#1b1b1b] text-[#d4d4d4] border border-[#333333] hover:border-white/60 hover:text-white overflow-hidden bio-tag">
+                            <a href="https://www.tiktok.com/@hepsiz5rp" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 text-[11px] sm:text-xs font-medium tracking-tight hover:text-white transition-colors">
+                                @hepsiz5rp
+                            </a>
+                            <button type="button" onclick="copyText('@hepsiz5rp')" title="Copy @hepsiz5rp" class="px-1.5 py-1 border-l border-[#333333] hover:bg-[#2a2a2a] text-[#888888] hover:text-white transition-colors flex items-center justify-center cursor-pointer">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TELEGRAM -->
+                <div class="py-3.5 border-b border-[#262626] flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4">
+                    <div class="w-24 shrink-0 text-[10px] sm:text-[11px] font-semibold tracking-[0.12em] text-[#737373] uppercase">
+                        TELEGRAM
+                    </div>
+                    <div class="flex flex-wrap gap-2 flex-1">
+                        <div class="inline-flex items-center rounded-[4px] bg-[#1b1b1b] text-[#d4d4d4] border border-[#333333] hover:border-white/60 hover:text-white overflow-hidden bio-tag">
+                            <a href="https://t.me/donlok" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 text-[11px] sm:text-xs font-medium tracking-tight hover:text-white transition-colors">
+                                @donlok
+                            </a>
+                            <button type="button" onclick="copyText('@donlok')" title="Copy @donlok" class="px-1.5 py-1 border-l border-[#333333] hover:bg-[#2a2a2a] text-[#888888] hover:text-white transition-colors flex items-center justify-center cursor-pointer">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </button>
+                        </div>
+
+                        <div class="inline-flex items-center rounded-[4px] bg-[#1b1b1b] text-[#d4d4d4] border border-[#333333] hover:border-white/60 hover:text-white overflow-hidden bio-tag">
+                            <a href="https://t.me/dovlok" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 text-[11px] sm:text-xs font-medium tracking-tight hover:text-white transition-colors">
+                                @dovlok
+                            </a>
+                            <button type="button" onclick="copyText('@dovlok')" title="Copy @dovlok" class="px-1.5 py-1 border-l border-[#333333] hover:bg-[#2a2a2a] text-[#888888] hover:text-white transition-colors flex items-center justify-center cursor-pointer">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </button>
+                        </div>
+
+                        <div class="inline-flex items-center rounded-[4px] bg-[#1b1b1b] text-[#d4d4d4] border border-[#333333] hover:border-white/60 hover:text-white overflow-hidden bio-tag">
+                            <a href="https://t.me/dowlok" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 text-[11px] sm:text-xs font-medium tracking-tight hover:text-white transition-colors">
+                                @dowlok
+                            </a>
+                            <button type="button" onclick="copyText('@dowlok')" title="Copy @dowlok" class="px-1.5 py-1 border-l border-[#333333] hover:bg-[#2a2a2a] text-[#888888] hover:text-white transition-colors flex items-center justify-center cursor-pointer">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DISCORD и GITHUB -->
+                <div class="py-3.5 border-b border-[#262626] grid grid-cols-2 gap-3">
+                    <div class="flex flex-col gap-2">
+                        <div class="text-[10px] sm:text-[11px] font-semibold tracking-[0.12em] text-[#737373] uppercase">
+                            DISCORD
+                        </div>
+                        <div>
+                            <button type="button" onclick="copyText('404femenist')" title="Copy Discord username" class="inline-flex items-center rounded-[4px] bg-[#1b1b1b] text-[#d4d4d4] border border-[#333333] hover:border-white/60 hover:text-white overflow-hidden bio-tag cursor-pointer">
+                                <span class="px-2.5 py-1 text-[11px] sm:text-xs font-medium tracking-tight">
+                                    404femenist
+                                </span>
+                                <span class="px-1.5 py-1 border-l border-[#333333] bg-[#202020] text-[#888888] flex items-center justify-center">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <div class="text-[10px] sm:text-[11px] font-semibold tracking-[0.12em] text-[#737373] uppercase">
+                            GITHUB
+                        </div>
+                        <div>
+                            <div class="inline-flex items-center rounded-[4px] bg-[#1b1b1b] text-[#d4d4d4] border border-[#333333] hover:border-white/60 overflow-hidden bio-tag">
+                                <a href="https://github.com/donlok404" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 text-[11px] sm:text-xs font-medium tracking-tight hover:text-white transition-colors">
+                                    donlok404
+                                </a>
+                                <button type="button" onclick="copyText('donlok404')" title="Copy GitHub username" class="px-1.5 py-1 border-l border-[#333333] hover:bg-[#2a2a2a] text-[#888888] hover:text-white transition-colors flex items-center justify-center cursor-pointer">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Нижние кнопки -->
+            <div class="w-full mt-5 flex flex-col gap-2">
+
+                <a href="https://t.me/donlok" target="_blank" rel="noopener noreferrer"
+                   class="action-btn w-full py-2.5 px-3.5 rounded-[5px] bg-[#1b1b1b] hover:bg-[#262626] text-[#e5e5e5] hover:text-white border border-[#333333] hover:border-white/70 font-semibold text-[11px] sm:text-xs tracking-[0.12em] uppercase text-center flex items-center justify-center">
+                    <span>TELEGRAM (@DONLOK)</span>
+                </a>
+
+                <a href="https://t.me/dovlok" target="_blank" rel="noopener noreferrer"
+                   class="action-btn w-full py-2.5 px-3.5 rounded-[5px] bg-[#1b1b1b] hover:bg-[#262626] text-[#e5e5e5] hover:text-white border border-[#333333] hover:border-white/70 font-semibold text-[11px] sm:text-xs tracking-[0.12em] uppercase text-center flex items-center justify-center">
+                    <span>MANAGER / ORDERS (@DOVLOK)</span>
+                </a>
+
+                <div class="grid grid-cols-2 gap-1.5">
+                    <a href="https://www.tiktok.com/@donlok_dovlok" target="_blank" rel="noopener noreferrer"
+                       class="action-btn py-2 px-2 rounded-[5px] bg-[#1b1b1b] hover:bg-[#262626] text-[#e5e5e5] hover:text-white border border-[#333333] hover:border-white/70 font-semibold text-[9.5px] sm:text-[10px] tracking-[0.06em] uppercase text-center flex items-center justify-center">
+                        <span>TIKTOK 1 (@donlok_dovlok)</span>
+                    </a>
+
+                    <a href="https://www.tiktok.com/@hepsiz5rp" target="_blank" rel="noopener noreferrer"
+                       class="action-btn py-2 px-2 rounded-[5px] bg-[#1b1b1b] hover:bg-[#262626] text-[#e5e5e5] hover:text-white border border-[#333333] hover:border-white/70 font-semibold text-[9.5px] sm:text-[10px] tracking-[0.06em] uppercase text-center flex items-center justify-center">
+                        <span>TIKTOK 2 (@hepsiz5rp)</span>
+                    </a>
+
+                    <a href="https://github.com/donlok404" target="_blank" rel="noopener noreferrer"
+                       class="action-btn py-2 px-2 rounded-[5px] bg-[#1b1b1b] hover:bg-[#262626] text-[#e5e5e5] hover:text-white border border-[#333333] hover:border-white/70 font-semibold text-[9.5px] sm:text-[10px] tracking-[0.06em] uppercase text-center flex items-center justify-center">
+                        <span>GITHUB (donlok404)</span>
+                    </a>
+
+                    <button type="button" onclick="copyText('404femenist')"
+                       class="action-btn py-2 px-2 rounded-[5px] bg-[#1b1b1b] hover:bg-[#262626] text-[#e5e5e5] hover:text-white border border-[#333333] hover:border-white/70 font-semibold text-[9.5px] sm:text-[10px] tracking-[0.06em] uppercase text-center flex items-center justify-center cursor-pointer">
+                        <span>DISCORD (404femenist)</span>
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        /**
+         * Копирует строку в буфер обмена через execCommand (надёжно работает внутри iframe)
+         * и показывает всплывающее toast-уведомление.
+         */
+        let toastTimeout;
+
+        function copyText(text) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+
+            try {
+                const copied = document.execCommand('copy');
+                showToast(copied ? `Скопировано: ${text}` : `Юзернейм: ${text}`);
+            } catch (err) {
+                showToast(`Юзернейм: ${text}`);
+            } finally {
+                document.body.removeChild(tempInput);
+            }
+        }
+
+        /**
+         * Показывает toast внизу экрана и скрывает его через 2.2 секунды.
+         */
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            if (!toast || !toastText) return;
+
+            toastText.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 2200);
+        }
+    </script>
+</body>
+</html>
